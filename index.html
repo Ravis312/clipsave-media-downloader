@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10111a" />
+  <meta name="description" content="Save media you have permission to download, with available formats ordered by quality." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>ClipSave — Media downloader</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ClipSave home"><span class="brand-mark">◉</span><span>Clip<span class="brand-accent">Save</span></span></a>
+      <button class="icon-button" id="help-button" aria-label="About ClipSave" title="About">?</button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> SIMPLE. CLEAR. YOURS.</div>
+      <h1>Save what<br />you <span>love.</span></h1>
+      <p>Paste a link to see the media formats and quality options available.</p>
+    </section>
+
+    <section class="source-card" aria-label="Paste a media link">
+      <label class="input-label" for="media-url">MEDIA LINK</label>
+      <div class="url-input-wrap">
+        <span class="link-symbol" aria-hidden="true">↗</span>
+        <input id="media-url" type="url" inputmode="url" autocomplete="url" placeholder="Paste Instagram, YouTube, X…" aria-describedby="url-hint" />
+        <button id="paste-button" class="paste-button" type="button">Paste</button>
+      </div>
+      <div class="clipboard-controls">
+        <button id="clipboard-toggle" class="clipboard-toggle" type="button">Enable auto-detect</button>
+        <span id="clipboard-status" aria-live="polite">Tap once to allow clipboard access; then copy a link and return here.</span>
+      </div>
+      <div class="source-foot"><span id="url-hint">Works with links from</span><button class="clear-button" id="clear-button" type="button">Clear</button></div>
+      <div class="platforms" aria-label="Supported platforms">
+        <span class="platform"><i class="ig">◎</i>Instagram</span>
+        <span class="platform"><i class="yt">▶</i>YouTube</span>
+        <span class="platform"><i class="xx">𝕏</i>X</span>
+        <span class="platform"><i class="fb">f</i>Facebook</span>
+        <span class="platform"><i class="pin">P</i>Pinterest</span>
+      </div>
+      <button class="primary-button" id="fetch-button" type="button"><span>Find available media</span><span aria-hidden="true">→</span></button>
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="section-heading"><div><span class="eyebrow">YOUR LINK</span><h2>Choose a format</h2></div><span class="result-platform" id="result-platform"></span></div>
+      <div class="media-summary" id="media-summary"></div>
+      <div class="format-tabs" role="tablist" aria-label="Media type">
+        <button class="format-tab active" role="tab" aria-selected="true" data-type="video">▶ <span>Video</span></button>
+        <button class="format-tab" role="tab" aria-selected="false" data-type="audio">♫ <span>Audio</span></button>
+        <button class="format-tab" role="tab" aria-selected="false" data-type="image">▧ <span>Image</span></button>
+      </div>
+      <div class="quality-caption"><span id="quality-count">AVAILABLE QUALITIES</span><span>BEST FIRST ↓</span></div>
+      <div class="quality-list" id="quality-list"></div>
+      <p class="empty-formats" id="empty-formats" hidden>No formats of this type were returned for this link.</p>
+    </section>
+
+    <footer class="footer"><span class="shield">◇</span><span>Only download content you own or have permission to save. Availability depends on each platform.</span></footer>
+  </main>
+
+  <dialog id="help-dialog" class="help-dialog">
+    <button class="dialog-close" id="close-dialog" aria-label="Close">×</button>
+    <div class="dialog-icon">◉</div><h2>About ClipSave</h2>
+    <p>ClipSave shows format options returned by its connected media service. Paste a public link, then choose a video, audio, or image format. Available qualities depend on the source.</p>
+    <p class="dialog-note">This app does not bypass logins, private content, DRM, or platform restrictions. Use it only for content you’re allowed to save.</p>
+    <button class="primary-button" id="got-it">Got it</button>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
